@@ -54,4 +54,7 @@
     "skipLibCheck": true,
   },  
   "include": ["src/**/*"],
+  "ts-node": {
+    "files": true
+  }
 }

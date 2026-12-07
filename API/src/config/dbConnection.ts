@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+mongoose.set("sanitizeFilter", true);
+
 const getConnection = async () => {
   try {
     (await mongoose.connect(process.env.DATABASE_URL as string)).connection;
