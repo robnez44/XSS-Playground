@@ -1,9 +1,10 @@
-import { Document, ObjectId } from "mongoose";
+import { Types } from "mongoose";
 
-export interface IComment extends Document {
-    _id: ObjectId,
-    author: string, 
-    catName: string, 
-    justification: string,
-    created_at: Date
-};
+export interface IComment {
+    _id: Types.ObjectId;
+    roomId: string;
+    author: string;
+    catName: string;
+    justification: string;
+    created_at: Date;
+}
