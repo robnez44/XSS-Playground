@@ -144,3 +144,29 @@ button:disabled {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* ↓ cabecera de la lista con el botón de borrar todos */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+/* ↓ botones de borrar */
+button.danger {
+  background: #fff;
+  color: #b42318;
+  border: 1px solid #f1c4c0;
+}
+button.danger:hover:not(:disabled) { background: #fef3f2; }
+
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.delete-btn:hover:not(:disabled) { color: #b42318; background: #fef3f2; }
