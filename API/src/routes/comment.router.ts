@@ -1,9 +1,20 @@
 import { Router } from "express";
-import { createComment, getComments } from "../controllers/commentController";
+import { requireRoom } from "../middlewares/requireRoom";
+import {
+  createComment,
+  deleteComment,
+  deleteComments,
+  getComments,
+} from "../controllers/commentController";
 
 const router = Router();
 
-router.post('/comments', createComment);
-router.get('/comments', getComments);
+// Todas las rutas de comentarios exigen un X-Room-Id válido
+router.use(requireRoom);
+
+router.get("/", getComments);
+router.post("/", createComment);
+router.delete("/", deleteComments);
+router.delete("/:id", deleteComment);
 
 export default router;

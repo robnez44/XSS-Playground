@@ -12,6 +12,6 @@ app.use(cors({
 
 
 app.use(express.json());
-app.use(commentRoutes);
+app.use("/comments", commentRoutes);
 
 export default app;
