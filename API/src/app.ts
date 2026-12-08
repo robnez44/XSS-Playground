@@ -16,9 +16,12 @@ app.use(cors({
 
 app.use(express.json({ limit: "10kb" }));
 
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
 app.use("/comments", generalLimiter, commentRoutes);
 
-// Errores no manejados (JSON mal formado, body muy grande...): responder JSON sin stack trace
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   const status: number = err.status ?? err.statusCode ?? 500;
   if (status >= 500) console.error(err);
