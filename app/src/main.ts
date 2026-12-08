@@ -1,31 +1,6 @@
-import axios, { type AxiosInstance, type AxiosError } from 'axios';
+import type { AxiosError } from 'axios';
 import { colorForAuthor } from './avatarColor';
-
-type CommentDTO = {
-  id: string;
-  author: string;
-  catName: string;
-  justification: string;
-  created_at: string; 
-};
-
-type CreatePayload = Omit<CommentDTO, "id" | "created_at">;
-
-
-const API_URL:string = 'http://localhost:3000';
-
-const catAPI:AxiosInstance = axios.create({
-  baseURL: API_URL,
-});
-
-const getComments: () => Promise<CommentDTO[]> = async () => {
-  const { data } = await catAPI.get<CommentDTO[]>("/comments");
-  return data;
-};
-
-const createComment: (p: CreatePayload) => Promise<void> = async (p) => {
-  await catAPI.post("/comments", p);
-};
+import { getComments, createComment, type CommentDTO } from './api';
 
 const renderComments: (el: HTMLElement, rows: CommentDTO[]) => void = (el, rows) => {
   el.innerHTML = rows.map(c => {
@@ -67,8 +42,8 @@ const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement;
 
 const refresh: () => Promise<void> = async () => {
   try {
-    const rows:CommentDTO[] = await getComments();
-    renderComments(commentsEl, rows);
+    const page = await getComments();
+    renderComments(commentsEl, page.comments);
   } catch (e) {
     handleAxiosError(e, "No pude cargar comentarios");
   }
