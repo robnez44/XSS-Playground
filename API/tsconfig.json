@@ -7,7 +7,7 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "commonjs",
+    "module": "nodenext",
     "target": "esnext",
     "types": [],
     // For nodejs:
@@ -16,17 +16,12 @@
     // and npm install -D @types/node
 
     // additional
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "rootDir": "./src",
     "outDir": "./dist",
-    "baseUrl": "./",
-    "paths": {
-      "*": ["node_modules/*"]
-    },
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    
+
 
     // Other Outputs
     "sourceMap": true,
