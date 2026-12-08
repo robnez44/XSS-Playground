@@ -1,6 +1,11 @@
 import { Router } from "express";
 import { requireRoom } from "../middlewares/requireRoom";
 import {
+  createBurstLimiter,
+  createDailyLimiter,
+  createGlobalLimiter,
+} from "../middlewares/rateLimit";
+import {
   createComment,
   deleteComment,
   deleteComments,
@@ -13,7 +18,7 @@ const router = Router();
 router.use(requireRoom);
 
 router.get("/", getComments);
-router.post("/", createComment);
+router.post("/", createBurstLimiter, createDailyLimiter, createGlobalLimiter, createComment);
 router.delete("/", deleteComments);
 router.delete("/:id", deleteComment);
 
