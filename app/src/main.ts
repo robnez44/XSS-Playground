@@ -7,6 +7,7 @@ import {
 } from './api';
 import { getMode, setMode, type RenderMode } from './mode';
 import { renderComments, appendComments } from './render';
+import { renderPayloads } from './payloads';
 
 // Se lee una sola vez al cargar: cambiar de modo recarga la página
 const mode: RenderMode = getMode();
@@ -129,4 +130,5 @@ form.addEventListener("submit", onSubmit);
 loadMoreBtn.addEventListener("click", loadMore);
 commentsEl.addEventListener("click", onCommentsClick);
 deleteAllBtn.addEventListener("click", onDeleteAll);
+renderPayloads(document.getElementById("payloadList") as HTMLElement);
 refresh(); 

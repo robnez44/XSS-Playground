@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ponle nombre a mi gato </title>
+    <title>Ponle nombre a mi gato · Laboratorio de XSS</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
@@ -11,22 +11,38 @@
       <div class="hero">
         <img id="cat-photo" alt="Foto de mi gato" src="./23e918ba-2ab9-4938-ad2a-831957850316.jpeg" />
         <div>
-          <h1>Hola ayudame a ponerle nombre a mi gatito</h1>
+          <h1>Ayúdame a ponerle nombre a mi gato</h1>
           <p>
-            Aun no se como nombrar a mi gato cerote que me regalaron. Ayudame a nombrarlo dandome sugerencias de nombre y se mostraran abajo
+            Me regalaron un gatito y todavía no sé cómo llamarlo. Déjame tu sugerencia de nombre,
+            cuéntame por qué te gusta y aparecerá abajo.
           </p>
         </div>
       </div>
     </header>
+
+    <section class="lab-banner" aria-labelledby="lab-title">
+      <div class="lab-banner-inner">
+        <h2 id="lab-title">Laboratorio de XSS</h2>
+        <p>
+          Este blog es vulnerable <strong>a propósito</strong>: los comentarios se muestran sin escapar,
+          así que cualquier HTML o JavaScript que escribas se ejecuta en tu navegador.
+        </p>
+        <ul>
+          <li><strong>Solo tú ves tus comentarios.</strong> Cada visitante tiene su propia sala, y todo se borra solo a los 7 días.</li>
+          <li><strong>No escribas datos reales</strong>, como contraseñas o correos.</li>
+          <li><strong>¿Un payload te bloqueó la página?</strong> Entra con <a href="?reset"><code>?reset</code></a> al final de la dirección y empiezas con una sala nueva.</li>
+        </ul>
+      </div>
+    </section>
 
     <main>
       <div class="main-column">
       <section>
         <h2>Deja tu propuesta</h2>
         <form id="form">
-          <input id="author" name="author" placeholder="your name" required />
-          <input id="catName" name="catName" placeholder="suggested name" required />
-          <textarea id="justification" name="justification" placeholder="why this name?" required></textarea>
+          <input id="author" name="author" placeholder="Tu nombre" maxlength="50" required />
+          <input id="catName" name="catName" placeholder="Nombre para el gato" maxlength="50" required />
+          <textarea id="justification" name="justification" placeholder="¿Por qué este nombre?" maxlength="5000" required></textarea>
           <button id="submitBtn">Enviar</button>
         </form>
       </section>
@@ -50,6 +66,12 @@
             <span class="switch-state state-off" aria-hidden="true"><strong>OFF</strong> (<code>innerHTML</code>)</span>
             <span class="switch-state state-on" aria-hidden="true"><strong>ON</strong> (<code>textContent</code>)</span>
           </label>
+        </div>
+
+        <div class="payloads">
+          <h2>Payloads para probar</h2>
+          <p class="payloads-hint">Cópialos y pégalos en cualquier campo del formulario.</p>
+          <ol id="payloadList" class="payload-list"></ol>
         </div>
       </aside>
     </main>

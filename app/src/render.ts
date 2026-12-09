@@ -16,7 +16,7 @@ const commentHTML = (c: CommentDTO): string => `
     <div class="content">
       <div class="top">
         <h3 class="name">${c.catName}</h3>
-        <span class="author">by <strong>${c.author}</strong></span>
+        <span class="author">por <strong>${c.author}</strong></span>
         <time class="time" datetime="${c.created_at}">${new Date(c.created_at).toLocaleString()}</time>
         <button class="delete-btn" type="button" data-id="${c.id}" aria-label="Borrar comentario" title="Borrar comentario">${TRASH_ICON}</button>
       </div>
@@ -43,7 +43,7 @@ const commentElement = (c: CommentDTO): HTMLElement => {
   const avatar = el("div", "avatar", initialOf(c.author));
   avatar.style.background = colorForAuthor(c.author);
 
-  const author = el("span", "author", "by ");
+  const author = el("span", "author", "por ");
   author.append(el("strong", undefined, c.author));
 
   const time = el("time", "time", new Date(c.created_at).toLocaleString());
