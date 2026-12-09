@@ -37,6 +37,7 @@
           so any HTML or JavaScript you write runs in your browser.
         </p>
         <ul>
+          <li><strong>Start with the "Payloads to try" panel.</strong> Try the basic ones first, then switch to the Advanced tab for more realistic attacks.</li>
           <li><strong>Only you can see your comments.</strong> Each visitor gets their own room, and everything is deleted automatically after 7 days.</li>
           <li><strong>Don't enter real data</strong>, such as passwords or email addresses.</li>
           <li><strong>Did a payload lock you out of the page?</strong> Add <a href="?reset"><code>?reset</code></a> to the end of the URL to start over with a new room.</li>
@@ -81,8 +82,25 @@
 
         <div class="payloads">
           <h2>Payloads to try</h2>
-          <p class="payloads-hint">Copy and paste them into any field of the form.</p>
-          <ol id="payloadList" class="payload-list"></ol>
+
+          <div id="payloadTabs" class="tabs" role="tablist" aria-label="Payload level">
+            <button type="button" role="tab" id="tab-basic" aria-selected="true" aria-controls="panel-basic">
+              Basic (<span id="countBasic"></span>)
+            </button>
+            <button type="button" role="tab" id="tab-advanced" aria-selected="false" aria-controls="panel-advanced" tabindex="-1">
+              Advanced (<span id="countAdvanced"></span>)
+            </button>
+          </div>
+
+          <div id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+            <p class="payloads-hint">Copy and paste them into any field of the form.</p>
+            <ol id="payloadList" class="payload-list"></ol>
+          </div>
+
+          <div id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
+            <p class="payloads-hint">Longer and more realistic. Paste them into the "Why this name?" field and keep the browser console open. To read their code, switch to safe mode after posting.</p>
+            <ol id="advancedPayloadList" class="payload-list"></ol>
+          </div>
         </div>
       </aside>
     </main>

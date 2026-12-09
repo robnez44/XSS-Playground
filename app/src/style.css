@@ -102,7 +102,7 @@ input, textarea {
 }
 
 textarea {
-  min-height: 96px;
+  min-height: 180px;                  /* espacio para los payloads largos */
   resize: vertical;
 }
 
@@ -288,8 +288,8 @@ button.danger:hover:not(:disabled) { background: #fef3f2; }
   border: 1px solid var(--border);
   border-radius: 12px;
 }
-.payloads h2 { margin: 0 0 4px; font-size: 1rem; }
-.payloads-hint { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+.payloads h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.payloads-hint { margin: 0 0 12px; color: #444; font-size: .9rem; }
 
 .payload-list {
   margin: 0;
@@ -312,20 +312,24 @@ button.danger:hover:not(:disabled) { background: #fef3f2; }
   padding: 6px 8px;
   background: #f4f4f5;
   border-radius: 6px;
-  font-size: .8rem;
+  font-size: .875rem;
   white-space: pre-wrap;
   word-break: break-all;          /* los payloads no tienen espacios donde cortar */
+}
+.payload strong {
+  align-self: center;             /* centrado con el botón Copy */
+  font-size: 1rem;
 }
 .payload p {
   grid-column: 1 / -1;            /* la descripción ocupa todo el ancho, debajo */
   margin: 0;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.4;
+  color: #444;
+  font-size: .875rem;
+  line-height: 1.45;
 }
 .copy-btn {
   padding: 6px 10px;
-  font-size: .8rem;
+  font-size: .875rem;
 }
 
 /* ↓ mensajes de estado y error */
@@ -341,4 +345,32 @@ button.danger:hover:not(:disabled) { background: #fef3f2; }
 .message[data-kind="error"] {
   background: #fef3f2;
   color: #b42318;
+}
+
+/* ↓ pestañas Basic / Advanced (control segmentado) */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 8px 0 12px;
+  background: #f4f4f5;
+  border-radius: 10px;
+}
+.tabs [role="tab"] {
+  flex: 1;                         /* las dos pestañas del mismo ancho */
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.tabs [role="tab"][aria-selected="true"] {
+  background: #fff;
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }

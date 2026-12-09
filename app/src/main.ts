@@ -7,7 +7,8 @@ import {
 } from './api';
 import { getMode, setMode, type RenderMode } from './mode';
 import { renderComments, appendComments } from './render';
-import { renderPayloads } from './payloads';
+import { renderPayloads, PAYLOAD_COUNTS } from './payloads';
+import { setupTabs } from './tabs';
 import { describeError } from './errors';
 import { handleResetParam } from './room';
 
@@ -179,5 +180,11 @@ form.addEventListener("submit", onSubmit);
 loadMoreBtn.addEventListener("click", loadMore);
 commentsEl.addEventListener("click", onCommentsClick);
 deleteAllBtn.addEventListener("click", onDeleteAll);
-renderPayloads(document.getElementById("payloadList") as HTMLElement);
+renderPayloads(
+  document.getElementById("payloadList") as HTMLElement,
+  document.getElementById("advancedPayloadList") as HTMLElement,
+);
+(document.getElementById("countBasic") as HTMLElement).textContent = String(PAYLOAD_COUNTS.basic);
+(document.getElementById("countAdvanced") as HTMLElement).textContent = String(PAYLOAD_COUNTS.advanced);
+setupTabs(document.getElementById("payloadTabs") as HTMLElement);
 refresh();
