@@ -9,6 +9,10 @@ import { getMode, setMode, type RenderMode } from './mode';
 import { renderComments, appendComments } from './render';
 import { renderPayloads } from './payloads';
 import { describeError } from './errors';
+import { handleResetParam } from './room';
+
+// Lo primero de todo: si la URL trae ?reset, cambiar de sala antes de pedir comentarios
+handleResetParam();
 
 // Se lee una sola vez al cargar: cambiar de modo recarga la página
 const mode: RenderMode = getMode();
@@ -21,7 +25,7 @@ const deleteAllBtn = document.getElementById("deleteAllBtn") as HTMLButtonElemen
 const formMessage = document.getElementById("formMessage") as HTMLElement;
 const listMessage = document.getElementById("listMessage") as HTMLElement;
 
-// ---------- Mensajes en la página ----------
+// Mensajes en la página
 
 type MessageKind = "info" | "error";
 
@@ -46,7 +50,7 @@ const whenSlow = (onSlow: () => void, ms = 3000): (() => void) => {
   return () => clearTimeout(timer);
 };
 
-// ---------- Lista ----------
+// Lista
 
 // Cursor de la siguiente página; null = no hay más
 let nextCursor: string | null = null;
@@ -93,7 +97,7 @@ const loadMore = async (): Promise<void> => {
   }
 };
 
-// ---------- Formulario ----------
+// Formulario
 
 const onSubmit = async (ev: SubmitEvent): Promise<void> => {
   ev.preventDefault();
@@ -124,7 +128,7 @@ const onSubmit = async (ev: SubmitEvent): Promise<void> => {
   }
 };
 
-// ---------- Borrar ----------
+// Borrar
 
 // Un solo listener en la lista para todos los botones de borrar, incluidos los que se agreguen después
 const onCommentsClick = async (ev: MouseEvent): Promise<void> => {
@@ -163,16 +167,13 @@ const onDeleteAll = async (): Promise<void> => {
   }
 };
 
-// ---------- Interruptor de modo ----------
-
+// Interruptor de modo 
 // Marcado = seguro; refleja el modo actual y recarga al cambiar
 const modeToggle = document.getElementById("modeToggle") as HTMLInputElement;
 modeToggle.checked = mode === "safe";
 modeToggle.addEventListener("change", () => {
   setMode(modeToggle.checked ? "safe" : "vulnerable");
-});
-
-// ---------- Arranque ----------
+}); 
 
 form.addEventListener("submit", onSubmit);
 loadMoreBtn.addEventListener("click", loadMore);

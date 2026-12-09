@@ -14,3 +14,16 @@ export function getRoomId(): string {
 export function resetRoom(): void {
   localStorage.removeItem(ROOM_KEY);
 }
+
+// Salida de emergencia: si la URL trae ?reset, empieza con una sala nueva y limpia la URL.
+// Tiene que correr antes de cargar comentarios, para que ningún payload llegue a ejecutarse.
+export function handleResetParam(): void {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("reset")) return;
+
+  resetRoom();
+
+  params.delete("reset");
+  const query = params.toString();
+  history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash);
+}
