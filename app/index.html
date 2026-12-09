@@ -44,6 +44,7 @@
           <input id="catName" name="catName" placeholder="Nombre para el gato" maxlength="50" required />
           <textarea id="justification" name="justification" placeholder="¿Por qué este nombre?" maxlength="5000" required></textarea>
           <button id="submitBtn">Enviar</button>
+          <p id="formMessage" class="message" role="status" aria-live="polite" hidden></p>
         </form>
       </section>
 
@@ -52,6 +53,7 @@
           <h2>Propuestas recientes</h2>
           <button id="deleteAllBtn" type="button" class="danger">Borrar todos</button>
         </div>
+        <p id="listMessage" class="message" role="status" aria-live="polite" hidden></p>
         <div id="comments"></div>
         <button id="loadMoreBtn" type="button" hidden>Cargar más</button>
       </section>

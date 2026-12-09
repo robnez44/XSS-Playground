@@ -327,3 +327,18 @@ button.danger:hover:not(:disabled) { background: #fef3f2; }
   padding: 6px 10px;
   font-size: .8rem;
 }
+
+/* ↓ mensajes de estado y error */
+.message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.message[data-kind="error"] {
+  background: #fef3f2;
+  color: #b42318;
+}
