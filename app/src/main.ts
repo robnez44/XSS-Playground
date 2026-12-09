@@ -1,46 +1,15 @@
 import { isAxiosError, type AxiosError } from 'axios';
-import { colorForAuthor } from './avatarColor';
 import {
   getComments,
   createComment,
   deleteComment,
   deleteAllComments,
-  type CommentDTO,
 } from './api';
+import { getMode, setMode, type RenderMode } from './mode';
+import { renderComments, appendComments } from './render';
 
-// Ícono de bote de basura (SVG inline: toma el color del texto con currentColor)
-const TRASH_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
-
-const commentHTML = (c: CommentDTO): string => {
-  const initial:string = (c.author ?? '?').trim().charAt(0).toUpperCase() || '?';
-  const iso:string = c.created_at;
-  const color:string = colorForAuthor(c.author);
-
-  return `
-    <article class="comment">
-      <div class="avatar" style="background:${color}">${initial}</div>
-      <div class="content">
-        <div class="top">
-          <h3 class="name">${c.catName}</h3>
-          <span class="author">by <strong>${c.author}</strong></span>
-          <time class="time" datetime="${iso}">${new Date(iso).toLocaleString()}</time>
-          <button class="delete-btn" type="button" data-id="${c.id}" aria-label="Borrar comentario" title="Borrar comentario">${TRASH_ICON}</button>
-        </div>
-        <p class="just">${c.justification}</p>
-      </div>
-    </article>
-  `;
-};
-
-// Reemplaza toda la lista (primera página)
-const renderComments = (el: HTMLElement, rows: CommentDTO[]): void => {
-  el.innerHTML = rows.map(commentHTML).join('');
-};
-
-// Agrega al final sin volver a interpretar lo que ya estaba (páginas siguientes)
-const appendComments = (el: HTMLElement, rows: CommentDTO[]): void => {
-  el.insertAdjacentHTML('beforeend', rows.map(commentHTML).join(''));
-};
+// Se lee una sola vez al cargar: cambiar de modo recarga la página
+const mode: RenderMode = getMode();
 
 // error 
 const handleAxiosError: (err: unknown, msg?: string) => void = (err, msg = "Error de red") => {
@@ -69,7 +38,7 @@ const updateLoadMore = (): void => {
 const refresh: () => Promise<void> = async () => {
   try {
     const page = await getComments();
-    renderComments(commentsEl, page.comments);
+    renderComments(commentsEl, page.comments, mode);
     nextCursor = page.nextCursor;
     updateLoadMore();
   } catch (e) {
@@ -83,7 +52,7 @@ const loadMore = async (): Promise<void> => {
 
   try {
     const page = await getComments(nextCursor);
-    appendComments(commentsEl, page.comments);
+    appendComments(commentsEl, page.comments, mode);
     nextCursor = page.nextCursor;
     updateLoadMore();
   } catch (e) {
@@ -148,6 +117,13 @@ const onDeleteAll = async (): Promise<void> => {
     deleteAllBtn.disabled = false;
   }
 };
+
+// Interruptor de modo: marcado = seguro; refleja el modo actual y recarga al cambiar
+const modeToggle = document.getElementById("modeToggle") as HTMLInputElement;
+modeToggle.checked = mode === "safe";
+modeToggle.addEventListener("change", () => {
+  setMode(modeToggle.checked ? "safe" : "vulnerable");
+});
 
 form.addEventListener("submit", onSubmit);
 loadMoreBtn.addEventListener("click", loadMore);

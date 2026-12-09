@@ -20,6 +20,7 @@
     </header>
 
     <main>
+      <div class="main-column">
       <section>
         <h2>Deja tu propuesta</h2>
         <form id="form">
@@ -38,6 +39,19 @@
         <div id="comments"></div>
         <button id="loadMoreBtn" type="button" hidden>Cargar más</button>
       </section>
+      </div>
+
+      <aside class="sidebar">
+        <div class="mode-switch">
+          <label class="switch">
+            <span class="mode-switch-title">Modo seguro</span>
+            <input id="modeToggle" type="checkbox" role="switch" aria-label="Modo seguro" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-state state-off" aria-hidden="true"><strong>OFF</strong> (<code>innerHTML</code>)</span>
+            <span class="switch-state state-on" aria-hidden="true"><strong>ON</strong> (<code>textContent</code>)</span>
+          </label>
+        </div>
+      </aside>
     </main>
 
     <script type="module" src="/src/main.ts"></script>
