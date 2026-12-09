@@ -42,7 +42,7 @@ const showMessage = (el: HTMLElement, text: string | null, kind: MessageKind = "
 };
 
 const WAKING_UP_TEXT =
-  "Iniciando el servidor, esto puede tardar unos segundos…";
+  "Starting the server, this may take a few seconds…";
 
 // Ejecuta onSlow si la operación tarda más de ms; devuelve la función para cancelarlo
 const whenSlow = (onSlow: () => void, ms = 3000): (() => void) => {
@@ -61,7 +61,7 @@ const updateLoadMore = (): void => {
 
 const updateEmptyState = (): void => {
   const empty = commentsEl.children.length === 0 && nextCursor === null;
-  showMessage(listMessage, empty ? "Todavía no hay propuestas en tu sala. Prueba con uno de los payloads." : null);
+  showMessage(listMessage, empty ? "There are no suggestions in your room yet. Try one of the payloads." : null);
 };
 
 const refresh = async (): Promise<void> => {
@@ -74,7 +74,7 @@ const refresh = async (): Promise<void> => {
     updateLoadMore();
     updateEmptyState();
   } catch (e) {
-    showMessage(listMessage, describeError(e, "No se pudieron cargar los comentarios."), "error");
+    showMessage(listMessage, describeError(e, "Couldn't load the comments."), "error");
   } finally {
     cancelSlow();
   }
@@ -91,7 +91,7 @@ const loadMore = async (): Promise<void> => {
     nextCursor = page.nextCursor;
     updateLoadMore();
   } catch (e) {
-    showMessage(listMessage, describeError(e, "No se pudieron cargar más comentarios."), "error");
+    showMessage(listMessage, describeError(e, "Couldn't load more comments."), "error");
   } finally {
     loadMoreBtn.disabled = false;
   }
@@ -107,7 +107,7 @@ const onSubmit = async (ev: SubmitEvent): Promise<void> => {
   const justification = (document.getElementById("justification") as HTMLTextAreaElement).value.trim();
 
   if (!author || !catName || !justification) {
-    showMessage(formMessage, "Completa los tres campos (los espacios en blanco no cuentan).", "error");
+    showMessage(formMessage, "Fill in all three fields (blank spaces don't count).", "error");
     return;
   }
 
@@ -121,7 +121,7 @@ const onSubmit = async (ev: SubmitEvent): Promise<void> => {
     showMessage(formMessage, null);
     await refresh();
   } catch (e) {
-    showMessage(formMessage, describeError(e, "No se pudo enviar tu propuesta."), "error");
+    showMessage(formMessage, describeError(e, "Couldn't submit your suggestion."), "error");
   } finally {
     cancelSlow();
     submitBtn.disabled = false;
@@ -149,19 +149,19 @@ const onCommentsClick = async (ev: MouseEvent): Promise<void> => {
       return;
     }
     btn.disabled = false;
-    showMessage(listMessage, describeError(e, "No se pudo borrar el comentario."), "error");
+    showMessage(listMessage, describeError(e, "Couldn't delete the comment."), "error");
   }
 };
 
 const onDeleteAll = async (): Promise<void> => {
-  if (!confirm("¿Borrar todos tus comentarios? No se puede deshacer.")) return;
+  if (!confirm("Delete all your comments? This can't be undone.")) return;
 
   deleteAllBtn.disabled = true;
   try {
     await deleteAllComments();
     await refresh();
   } catch (e) {
-    showMessage(listMessage, describeError(e, "No se pudieron borrar los comentarios."), "error");
+    showMessage(listMessage, describeError(e, "Couldn't delete the comments."), "error");
   } finally {
     deleteAllBtn.disabled = false;
   }

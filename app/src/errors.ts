@@ -7,9 +7,9 @@ type ApiErrorBody = {
 };
 
 const FIELD_LABELS: Record<string, string> = {
-  author: "Tu nombre",
-  catName: "Nombre para el gato",
-  justification: "Justificación",
+  author: "Your name",
+  catName: "Name for the cat",
+  justification: "Reason",
 };
 
 // Convierte cualquier error en un mensaje para el usuario; el detalle técnico queda en la consola
@@ -20,7 +20,7 @@ export function describeError(err: unknown, fallback: string): string {
 
   // Sin respuesta: sin internet, servidor caído o bloqueado por CORS
   if (!err.response) {
-    return "No hay conexión con el servidor. Revisa tu internet o intenta de nuevo en un momento.";
+    return "Can't reach the server. Check your connection or try again in a moment.";
   }
 
   const { status, data } = err.response;
@@ -28,7 +28,7 @@ export function describeError(err: unknown, fallback: string): string {
   // Validación de zod: decir qué campos revisar
   if (status === 400 && data?.details) {
     const fields = Object.keys(data.details).map((field) => FIELD_LABELS[field] ?? field);
-    if (fields.length > 0) return `Revisa estos campos: ${fields.join(", ")}.`;
+    if (fields.length > 0) return `Please check these fields: ${fields.join(", ")}.`;
   }
 
   // Rate limit y body muy grande: el servidor ya manda un mensaje pensado para el usuario

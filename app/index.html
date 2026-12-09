@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <!--
@@ -12,18 +12,18 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' %VITE_API_URL%; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ponle nombre a mi gato · Laboratorio de XSS</title>
+    <title>Name My Cat · XSS Lab</title>
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header>
       <div class="hero">
-        <img id="cat-photo" alt="Foto de mi gato" src="./23e918ba-2ab9-4938-ad2a-831957850316.jpeg" />
+        <img id="cat-photo" alt="Photo of my cat" src="./23e918ba-2ab9-4938-ad2a-831957850316.jpeg" />
         <div>
-          <h1>Ayúdame a ponerle nombre a mi gato</h1>
+          <h1>Help me name my cat</h1>
           <p>
-            Me regalaron un gatito y todavía no sé cómo llamarlo. Déjame tu sugerencia de nombre,
-            cuéntame por qué te gusta y aparecerá abajo.
+            I was just given a kitten and I still don't know what to call it. Leave your name suggestion,
+            tell me why you like it, and it will show up below.
           </p>
         </div>
       </div>
@@ -31,15 +31,15 @@
 
     <section class="lab-banner" aria-labelledby="lab-title">
       <div class="lab-banner-inner">
-        <h2 id="lab-title">Laboratorio de XSS</h2>
+        <h2 id="lab-title">XSS Lab</h2>
         <p>
-          Este blog es vulnerable <strong>a propósito</strong>: los comentarios se muestran sin escapar,
-          así que cualquier HTML o JavaScript que escribas se ejecuta en tu navegador.
+          This blog is vulnerable <strong>on purpose</strong>: comments are rendered without escaping,
+          so any HTML or JavaScript you write runs in your browser.
         </p>
         <ul>
-          <li><strong>Solo tú ves tus comentarios.</strong> Cada visitante tiene su propia sala, y todo se borra solo a los 7 días.</li>
-          <li><strong>No escribas datos reales</strong>, como contraseñas o correos.</li>
-          <li><strong>¿Un payload te bloqueó la página?</strong> Entra con <a href="?reset"><code>?reset</code></a> al final de la dirección y empiezas con una sala nueva.</li>
+          <li><strong>Only you can see your comments.</strong> Each visitor gets their own room, and everything is deleted automatically after 7 days.</li>
+          <li><strong>Don't enter real data</strong>, such as passwords or email addresses.</li>
+          <li><strong>Did a payload lock you out of the page?</strong> Add <a href="?reset"><code>?reset</code></a> to the end of the URL to start over with a new room.</li>
         </ul>
       </div>
     </section>
@@ -47,32 +47,32 @@
     <main>
       <div class="main-column">
       <section>
-        <h2>Deja tu propuesta</h2>
+        <h2>Leave your suggestion</h2>
         <form id="form">
-          <input id="author" name="author" placeholder="Tu nombre" maxlength="50" required />
-          <input id="catName" name="catName" placeholder="Nombre para el gato" maxlength="50" required />
-          <textarea id="justification" name="justification" placeholder="¿Por qué este nombre?" maxlength="5000" required></textarea>
-          <button id="submitBtn">Enviar</button>
+          <input id="author" name="author" placeholder="Your name" maxlength="50" required />
+          <input id="catName" name="catName" placeholder="Name for the cat" maxlength="50" required />
+          <textarea id="justification" name="justification" placeholder="Why this name?" maxlength="5000" required></textarea>
+          <button id="submitBtn">Submit</button>
           <p id="formMessage" class="message" role="status" aria-live="polite" hidden></p>
         </form>
       </section>
 
       <section class="list">
         <div class="list-header">
-          <h2>Propuestas recientes</h2>
-          <button id="deleteAllBtn" type="button" class="danger">Borrar todos</button>
+          <h2>Recent suggestions</h2>
+          <button id="deleteAllBtn" type="button" class="danger">Delete all</button>
         </div>
         <p id="listMessage" class="message" role="status" aria-live="polite" hidden></p>
         <div id="comments"></div>
-        <button id="loadMoreBtn" type="button" hidden>Cargar más</button>
+        <button id="loadMoreBtn" type="button" hidden>Load more</button>
       </section>
       </div>
 
       <aside class="sidebar">
         <div class="mode-switch">
           <label class="switch">
-            <span class="mode-switch-title">Modo seguro</span>
-            <input id="modeToggle" type="checkbox" role="switch" aria-label="Modo seguro" />
+            <span class="mode-switch-title">Safe mode</span>
+            <input id="modeToggle" type="checkbox" role="switch" aria-label="Safe mode" />
             <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
             <span class="switch-state state-off" aria-hidden="true"><strong>OFF</strong> (<code>innerHTML</code>)</span>
             <span class="switch-state state-on" aria-hidden="true"><strong>ON</strong> (<code>textContent</code>)</span>
@@ -80,8 +80,8 @@
         </div>
 
         <div class="payloads">
-          <h2>Payloads para probar</h2>
-          <p class="payloads-hint">Cópialos y pégalos en cualquier campo del formulario.</p>
+          <h2>Payloads to try</h2>
+          <p class="payloads-hint">Copy and paste them into any field of the form.</p>
           <ol id="payloadList" class="payload-list"></ol>
         </div>
       </aside>

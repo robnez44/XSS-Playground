@@ -6,40 +6,40 @@ type Payload = {
 // De más simple a más interesante
 const PAYLOADS: Payload[] = [
   {
-    code: "<b>negrita</b>",
-    description: "El HTML se interpreta. Todavía no es XSS, pero es el primer síntoma.",
+    code: "<b>bold</b>",
+    description: "HTML is being interpreted. It's not XSS yet, but it's the first symptom.",
   },
   {
     code: "<img src=x onerror=alert('XSS')>",
-    description: "El clásico: la imagen falla al cargar y onerror ejecuta JavaScript.",
+    description: "The classic: the image fails to load and onerror runs JavaScript.",
   },
   {
     code: "<svg onload=alert(document.domain)>",
-    description: "Otra etiqueta y otro evento. El código corre en el dominio de esta página.",
+    description: "Another tag, another event. The code runs on this page's domain.",
   },
   {
     code: "<img src=x onerror=\"document.body.style.background='crimson'\">",
-    description: "El payload puede modificar la página completa.",
+    description: "A payload can modify the entire page.",
   },
   {
     code: "<img src=x onerror=\"alert(localStorage.getItem('xss-playground:roomId'))\">",
-    description: "Puede leer lo que la página guarda. Aquí es tu sala; en otro sitio podría ser un token de sesión.",
+    description: "It can read what the page stores. Here it's your room; on another site it could be a session token.",
   },
   {
     code: "<script>alert(1)</script>",
-    description: "Este no funciona: innerHTML no ejecuta etiquetas <script>. Por eso los payloads reales usan atributos como onerror.",
+    description: "This one doesn't work: innerHTML doesn't execute <script> tags. That's why real payloads use attributes like onerror.",
   },
 ];
 
 async function copyToClipboard(text: string, button: HTMLButtonElement): Promise<void> {
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = "Copiado";
+    button.textContent = "Copied";
   } catch {
-    button.textContent = "No se pudo copiar";
+    button.textContent = "Couldn't copy";
   }
   setTimeout(() => {
-    button.textContent = "Copiar";
+    button.textContent = "Copy";
   }, 1500);
 }
 
@@ -52,7 +52,7 @@ export function renderPayloads(list: HTMLElement): void {
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "copy-btn";
-    copyBtn.textContent = "Copiar";
+    copyBtn.textContent = "Copy";
     copyBtn.addEventListener("click", () => copyToClipboard(payload.code, copyBtn));
 
     const description = document.createElement("p");

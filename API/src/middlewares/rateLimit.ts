@@ -11,7 +11,7 @@ export const generalLimiter = rateLimit({
   ...common,
   windowMs: ONE_MINUTE,
   limit: 100,
-  message: { error: "Demasiadas peticiones, espera un momento" },
+  message: { error: "Too many requests, please wait a moment" },
 });
 
 // POST /comments: ráfaga, 5 por minuto por IP
@@ -19,7 +19,7 @@ export const createBurstLimiter = rateLimit({
   ...common,
   windowMs: ONE_MINUTE,
   limit: 5,
-  message: { error: "Máximo 5 comentarios por minuto" },
+  message: { error: "Maximum 5 comments per minute" },
 });
 
 // POST /comments: 100 por día por IP
@@ -27,7 +27,7 @@ export const createDailyLimiter = rateLimit({
   ...common,
   windowMs: ONE_DAY,
   limit: 100,
-  message: { error: "Llegaste al límite diario de comentarios" },
+  message: { error: "You've reached the daily comment limit" },
 });
 
 // POST /comments: 2000 por día entre todos los visitantes (tope de espacio en la base)
@@ -36,5 +36,5 @@ export const createGlobalLimiter = rateLimit({
   windowMs: ONE_DAY,
   limit: 2000,
   keyGenerator: () => "global",
-  message: { error: "El playground llegó a su límite diario, vuelve mañana" },
+  message: { error: "The playground has reached its daily limit, come back tomorrow" },
 });

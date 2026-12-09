@@ -27,9 +27,9 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (status >= 500) console.error(err);
 
   const message =
-    status === 413 ? "El mensaje es demasiado grande"
-    : status < 500 ? "Petición inválida"
-    : "Error interno del servidor";
+    status === 413 ? "Message is too large"
+    : status < 500 ? "Invalid request"
+    : "Internal server error";
 
   res.status(status).json({ error: message });
 };

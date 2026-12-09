@@ -15,7 +15,7 @@ const PAGE_SIZE = 20;
 export async function getComments(req: Request, res: Response): Promise<void> {
   const parsed = listCommentsQuerySchema.safeParse(req.query);
   if (!parsed.success) {
-    res.status(400).json({ error: "Parámetro before inválido" });
+    res.status(400).json({ error: "Invalid before parameter" });
     return;
   }
 
@@ -37,7 +37,7 @@ export async function getComments(req: Request, res: Response): Promise<void> {
     });
   } catch (error) {
     console.error("getComments:", error);
-    res.status(500).json({ error: "Error al obtener los comentarios" });
+    res.status(500).json({ error: "Failed to fetch comments" });
   }
 }
 
@@ -46,7 +46,7 @@ export async function createComment(req: Request, res: Response): Promise<void> 
   const parsed = createCommentSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      error: "Datos inválidos",
+      error: "Invalid data",
       details: z.flattenError(parsed.error).fieldErrors,
     });
     return;
@@ -57,7 +57,7 @@ export async function createComment(req: Request, res: Response): Promise<void> 
     res.status(201).json(toCommentDTO(doc));
   } catch (error) {
     console.error("createComment:", error);
-    res.status(500).json({ error: "Error al crear el comentario" });
+    res.status(500).json({ error: "Failed to create comment" });
   }
 }
 
@@ -68,7 +68,7 @@ export async function deleteComments(req: Request, res: Response): Promise<void>
     res.sendStatus(204);
   } catch (error) {
     console.error("deleteComments:", error);
-    res.status(500).json({ error: "Error al borrar los comentarios" });
+    res.status(500).json({ error: "Failed to delete comments" });
   }
 }
 
@@ -76,19 +76,19 @@ export async function deleteComments(req: Request, res: Response): Promise<void>
 export async function deleteComment(req: Request, res: Response): Promise<void> {
   const parsed = objectIdSchema.safeParse(req.params.id);
   if (!parsed.success) {
-    res.status(400).json({ error: "id inválido" });
+    res.status(400).json({ error: "Invalid id" });
     return;
   }
 
   try {
     const result = await Comment.deleteOne({ _id: parsed.data, roomId: req.roomId });
     if (result.deletedCount === 0) {
-      res.status(404).json({ error: "Comentario no encontrado" });
+      res.status(404).json({ error: "Comment not found" });
       return;
     }
     res.sendStatus(204);
   } catch (error) {
     console.error("deleteComment:", error);
-    res.status(500).json({ error: "Error al borrar el comentario" });
+    res.status(500).json({ error: "Failed to delete comment" });
   }
 }

@@ -5,7 +5,7 @@ export function requireRoom(req: Request, res: Response, next: NextFunction): vo
   const parsed = roomIdSchema.safeParse(req.get("X-Room-Id"));
 
   if (!parsed.success) {
-    res.status(400).json({ error: "Header X-Room-Id ausente o inválido" });
+    res.status(400).json({ error: "Missing or invalid X-Room-Id header" });
     return;
   }
 
