@@ -5,7 +5,9 @@ import { generalLimiter } from "./middlewares/rateLimit";
 
 const app = express();
 
-app.set("trust proxy", 1);
+// En Render hay 3 proxies delante (Cloudflare, balanceador y proxy interno); medido con X-Forwarded-For.
+// La IP real del cliente es la tercera desde la derecha. Si Render cambia su infraestructura, volver a medir.
+app.set("trust proxy", 3);
 
 app.use(cors({
   // Si falta la variable, solo se permite el frontend local (falla cerrado, nunca "*")
