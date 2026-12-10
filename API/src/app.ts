@@ -20,6 +20,15 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
+// TEMPORAL: verificar trust proxy en Render. Borrar después de comprobarlo.
+app.get("/debug/ip", (req, res) => {
+  res.json({
+    ip: req.ip,
+    ips: req.ips,
+    forwardedFor: req.get("X-Forwarded-For") ?? null,
+  });
+});
+
 app.use("/comments", generalLimiter, commentRoutes);
 
 const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
