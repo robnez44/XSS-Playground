@@ -374,3 +374,51 @@ button.danger:hover:not(:disabled) { background: #fef3f2; }
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
+
+/* ↓ pie de página: igual que el header (fondo blanco y línea), pero arriba */
+.site-footer {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 36px 20px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer-credit {
+  margin: 0;
+  font-size: 1.05rem;
+}
+/* enlaces como "pastillas", del mismo estilo que el riel de las pestañas */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;                 /* en pantallas angostas bajan a otra línea */
+  justify-content: center;
+  gap: 10px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;            /* bordes totalmente redondos */
+  background: #f4f4f5;
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s;
+}
+.footer-links a:hover { background: #e4e4e7; }
+.footer-links a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.footer-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a { transition: none; }
+}
