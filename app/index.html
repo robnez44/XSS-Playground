@@ -12,7 +12,12 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' %VITE_API_URL%; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Name My Cat · XSS Lab</title>
+    <meta
+      name="description"
+      content="A deliberately vulnerable page to practice Cross-Site Scripting (XSS) safely. Paste payloads, watch them run, then see how escaping and a CSP stop them."
+    />
+    <title>XSS Playground · Interactive XSS Lab</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
@@ -20,7 +25,7 @@
       <div class="hero">
         <img id="cat-photo" alt="Photo of my cat" src="./23e918ba-2ab9-4938-ad2a-831957850316.jpeg" />
         <div>
-          <h1>Help me name my cat</h1>
+          <h1><span class="eyebrow">XSS Lab</span> Help me name my cat</h1>
           <p>
             I was just given a kitten and I still don't know what to call it. Leave your name suggestion,
             tell me why you like it, and it will show up below.
